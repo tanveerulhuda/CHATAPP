@@ -36,8 +36,9 @@ class Server {
         // thread - read krke deta rhega
         Runnable r1=() ->{
             System.out.println("Reader started....");
-            try {
+            
             while (true) {
+                try {
                 
                 String msg = br.readLine();
                 
@@ -47,14 +48,10 @@ class Server {
                 }
 
                 System.out.println("Client :"+ msg);
-            }
+            } catch (IOException e) {
+            // System.out.println("connection close");
         }
-    
-
-        catch (IOException e) {
-            System.out.println("connection close");
         }
-
 
         };
         new Thread(r1).start();
@@ -89,10 +86,6 @@ class Server {
 
         };
         new Thread(r2).start();
-      
-        
-        
-
         
     }
 

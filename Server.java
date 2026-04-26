@@ -37,21 +37,26 @@ class Server {
         Runnable r1=() ->{
             System.out.println("Reader started....");
             
+            try{
             while (true) {
-                try {
+               
                 
                 String msg = br.readLine();
                 
                 if(msg.equals("Exit")){
                     System.out.println("Client terminated the chat");
+                    socket.close();
                     break;
                 }
 
                 System.out.println("Client :"+ msg);
-            } catch (IOException e) {
-            // System.out.println("connection close");
+        
+
+
         }
-        }
+    } catch(Exception e){
+        e.printStackTrace();
+    }
 
         };
         new Thread(r1).start();
@@ -66,20 +71,28 @@ class Server {
 
         Runnable r2=() ->{ 
             System.out.println("Writer started");
-            while (true) {
-                try{    
+
+            try{
+            while (true && !socket.isClosed()) {
+                   
                     BufferedReader br1 = new BufferedReader(new InputStreamReader(System.in));
                     String content=br1.readLine();
                     out.println(content);
                     out.flush();
 
+                    if (content.equals("Exit")) {
+                        socket.close();
+                        break;
+                    }
+
                 
 
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
+                
                 
             }
+        } catch (Exception e){
+            e.printStackTrace();
+        }
             
 
 
